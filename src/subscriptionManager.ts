@@ -65,12 +65,11 @@ export function createSubscriptionMiddleware({
   middleware.destroy = destroy;
   return { events, middleware };
 
-  async function subscribe(
-    req: Request,
-    res: Response,
-  ): Promise<void> {
+  async function subscribe(req: Request, res: Response): Promise<void> {
     if (isDestroyed) {
-      throw new Error('SubscriptionManager - attempting to use after destroying');
+      throw new Error(
+        'SubscriptionManager - attempting to use after destroying',
+      );
     }
 
     // Indexed access (rather than destructuring) is used, so that object
@@ -149,12 +148,11 @@ export function createSubscriptionMiddleware({
     }
   }
 
-  async function unsubscribe(
-    req: Request,
-    res: Response,
-  ): Promise<void> {
+  async function unsubscribe(req: Request, res: Response): Promise<void> {
     if (isDestroyed) {
-      throw new Error('SubscriptionManager - attempting to use after destroying');
+      throw new Error(
+        'SubscriptionManager - attempting to use after destroying',
+      );
     }
 
     // Indexed access (rather than destructuring) is used, so that object
