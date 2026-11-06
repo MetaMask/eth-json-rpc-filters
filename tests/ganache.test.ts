@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { createTestSetup, deployLogEchoContract } from './util.js';
 
 describe('eth filter middleware', () => {
-  it('LogFilter - basic', async () => {
+  it('logFilter - basic', async () => {
     const tools = createTestSetup();
     const { request } = tools;
 
@@ -61,7 +61,7 @@ describe('eth filter middleware', () => {
     await request({ method: 'eth_uninstallFilter', params: [filterId] });
   });
 
-  it('LogFilter - multiple blocks', async () => {
+  it('logFilter - multiple blocks', async () => {
     const tools = createTestSetup();
     const { request } = tools;
 
@@ -136,7 +136,7 @@ describe('eth filter middleware', () => {
     await request({ method: 'eth_uninstallFilter', params: [filterId] });
   });
 
-  it('BlockFilter - basic', async () => {
+  it('blockFilter - basic', async () => {
     const tools = createTestSetup();
     const { request } = tools;
 

@@ -6,7 +6,7 @@ import { createTestSetup, timeout, deployLogEchoContract } from './util.js';
 describe('subscription middleware', () => {
   it('subscriptions - newHeads', async () => {
     const tools = createTestSetup();
-    const subs = tools.subs;
+    const { subs } = tools;
 
     // await first block
     await tools.forceNextBlock();
