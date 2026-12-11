@@ -15,6 +15,10 @@
       "types": "./dist/subscriptionManager.d.ts",
       "default": "./dist/subscriptionManager.js"
     },
+    "./subscriptionManager.js": {
+      "types": "./dist/subscriptionManager.d.ts",
+      "default": "./dist/subscriptionManager.js"
+    },
     "./package.json": "./package.json"
   },
   "engines": {
