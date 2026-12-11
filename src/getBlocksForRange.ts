@@ -50,6 +50,10 @@ async function query(
 ): Promise<Block | null> {
   for (let i = 0; i < 3; i++) {
     try {
+      // TODO: This should be `return await`, so that a rejected request is
+      // retried. It is not awaited, to keep the behaviour from before the
+      // migration.
+      // oxlint-disable-next-line typescript/return-await
       return provider.request({
         id: 1,
         jsonrpc: '2.0',

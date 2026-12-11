@@ -54,7 +54,7 @@ export function createTestSetup() {
   };
 
   async function trackNextBlock() {
-    return new Promise((resolve) => blockTracker.once('latest', resolve));
+    return await new Promise((resolve) => blockTracker.once('latest', resolve));
   }
 }
 
