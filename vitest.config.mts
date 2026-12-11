@@ -20,6 +20,9 @@ export default defineConfig({
 
     coverage: {
       enabled: false,
+
+      // Use `istanbul`, as core does.
+      provider: 'istanbul',
       include: ['src/**/*.ts'],
       reporter: ['text', 'html', 'json-summary', 'lcovonly'],
 

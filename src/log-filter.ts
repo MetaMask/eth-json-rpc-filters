@@ -106,7 +106,7 @@ export class LogFilter extends BaseFilterWithHistory<Log> {
   }
 
   async _fetchLogs(params: NormalizedLogFilterParams): Promise<Log[]> {
-    return new Promise((resolve, reject) => {
+    return await new Promise((resolve, reject) => {
       this.ethQuery.getLogs(params, (error: unknown, logs: Log[]) =>
         error ? reject(error) : resolve(logs),
       );
