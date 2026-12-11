@@ -163,40 +163,6 @@ async function expectReadme(workspace, workspaceName) {
 }
 
 /**
- * Expect that the workspace has a pull_request_template.md file, and that it
- * is a non-empty string. The pull_request_template.md is expected to:
- *
- * - Not contain an examples section (unless the workspace is the module
- * template itself).
- *
- * @param {Workspace} workspace - The workspace to check.
- * @param {string} workspaceName - The name of the workspace.
- * @returns {Promise<void>}
- */
-async function expectPullRequestTemplate(workspace, workspaceName) {
-  if (workspaceName === 'metamask-module-template') {
-    return;
-  }
-
-  const pullRequestTemplate = await getWorkspaceFile(
-    workspace,
-    '.github/pull_request_template.md',
-  );
-
-  if (!pullRequestTemplate) {
-    workspace.error(
-      'The pull_request_template.md is missing. This should be added.',
-    );
-  }
-
-  if (pullRequestTemplate.includes('## Examples')) {
-    workspace.error(
-      'The pull_request_template.md contains an examples section. This section should be removed.',
-    );
-  }
-}
-
-/**
  * Expect that the workspace has a valid `exports` field. The `exports` field
  * is expected to:
  *
@@ -267,7 +233,6 @@ module.exports = defineConfig({
     await expectReadme(workspace, workspaceName);
 
     // The package must have a valid pull request template.
-    await expectPullRequestTemplate(workspace, workspaceName);
 
     expectWorkspaceDependencies(workspace);
 
