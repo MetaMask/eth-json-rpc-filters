@@ -7,7 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 ### Changed
 - **BREAKING:** Drop support for Node.js v18, v20 and v23; require `^22.14.0 || ^24 || ^26` ([#227](https://github.com/MetaMask/eth-json-rpc-filters/pull/227))
-- Bump `@metamask/json-rpc-engine` from `^10.0.0` to `^11.0.0` ([#230](https://github.com/MetaMask/eth-json-rpc-filters/pull/230))
+- Bump `@metamask/json-rpc-engine` from `^10.0.0` to `^11.1.0` ([#230](https://github.com/MetaMask/eth-json-rpc-filters/pull/230), [#242](https://github.com/MetaMask/eth-json-rpc-filters/pull/242))
 - **BREAKING:** Convert the package to TypeScript and ESM-only, and publish type declarations ([#235](https://github.com/MetaMask/eth-json-rpc-filters/pull/235))
   - The package now has an `exports` map. Only `@metamask/eth-json-rpc-filters`, `@metamask/eth-json-rpc-filters/subscriptionManager` and `@metamask/eth-json-rpc-filters/subscriptionManager.js` can be imported.
   - Both entry points keep their default export, and now also have a named export (`createEthFilterMiddleware` and `createSubscriptionMiddleware`). With `require`, the function is now on `.default` or the named export.
