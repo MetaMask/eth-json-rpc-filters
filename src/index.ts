@@ -73,7 +73,10 @@ export function createEthFilterMiddleware({
   }) as EthFilterMiddleware;
 
   // setup filter updating and destroy handler
-  const filterUpdater = async ({ oldBlock, newBlock }: FilterUpdate) => {
+  const filterUpdater = async ({
+    oldBlock,
+    newBlock,
+  }: FilterUpdate): Promise<void> => {
     // lock update reads
     const releaseLock = await mutex.acquire();
     try {
@@ -105,7 +108,7 @@ export function createEthFilterMiddleware({
   middleware.getFilterLogs = getFilterLogs;
 
   // expose destroy method for cleanup
-  middleware.destroy = () => {
+  middleware.destroy = (): void => {
     uninstallAllFilters();
   };
 
@@ -204,7 +207,7 @@ export function createEthFilterMiddleware({
     updateBlockTrackerSubs({ prevFilterCount, newFilterCount });
   }
 
-  async function uninstallAllFilters(): Promise<void> {
+  function uninstallAllFilters(): void {
     const prevFilterCount = Object.keys(filters).length;
     filters = {};
     // update block tracker subs
@@ -220,13 +223,19 @@ export function createEthFilterMiddleware({
   }): void {
     // subscribe
     if (prevFilterCount === 0 && newFilterCount > 0) {
-      blockTracker.on('sync', filterUpdater);
+      blockTracker.on('sync', handleSync);
       return;
     }
     // unsubscribe
     if (prevFilterCount > 0 && newFilterCount === 0) {
-      blockTracker.removeListener('sync', filterUpdater);
+      blockTracker.removeListener('sync', handleSync);
     }
+  }
+
+  function handleSync(update: FilterUpdate): void {
+    filterUpdater(update).catch((error) => {
+      console.error(error);
+    });
   }
 }
 
@@ -259,13 +268,17 @@ function mutexMiddlewareWrapper({ mutex }: { mutex: Mutex }) {
   return (
     middleware: JsonRpcMiddleware<JsonRpcParams, Json>,
   ): JsonRpcMiddleware<JsonRpcParams, Json> => {
-    return async (req, res, next, end) => {
+    return (req, res, next, end): void => {
       // wait for mutex available
       // we can release immediately because
       // we just need to make sure updates aren't active
-      const releaseLock = await mutex.acquire();
-      releaseLock();
-      middleware(req, res, next, end);
+      mutex
+        .acquire()
+        .then((releaseLock) => {
+          releaseLock();
+          middleware(req, res, next, end);
+        })
+        .catch(end);
     };
   };
 }

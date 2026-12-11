@@ -60,18 +60,18 @@ export function incrementHexInt(
   return intToHex(value + 1);
 }
 
-export function intToHex(int: number): string;
-export function intToHex(int: null | undefined): null | undefined;
+export function intToHex(value: number): string;
+export function intToHex(value: null | undefined): null | undefined;
 export function intToHex(
-  int: number | null | undefined,
+  value: number | null | undefined,
 ): string | null | undefined;
 export function intToHex(
-  int: number | null | undefined,
+  value: number | null | undefined,
 ): string | null | undefined {
-  if (int === undefined || int === null) {
-    return int;
+  if (value === undefined || value === null) {
+    return value;
   }
-  let hexString = int.toString(16);
+  let hexString = value.toString(16);
   const needsLeftPad = hexString.length % 2;
   if (needsLeftPad) {
     hexString = `0${hexString}`;
