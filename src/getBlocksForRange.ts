@@ -17,7 +17,10 @@ export async function getBlocksForRange({
   fromBlock?: string | null;
   toBlock: string;
 }): Promise<Block[]> {
-  const startBlock = fromBlock || toBlock;
+  const startBlock =
+    fromBlock === undefined || fromBlock === null || fromBlock === ''
+      ? toBlock
+      : fromBlock;
 
   const fromBlockNumber = hexToInt(startBlock);
   const toBlockNumber = hexToInt(toBlock);
@@ -39,8 +42,8 @@ function hexToInt(hexString: string): number {
   return Number.parseInt(hexString, 16);
 }
 
-function intToHex(int: number): string {
-  return `0x${int.toString(16)}`;
+function intToHex(value: number): string {
+  return `0x${value.toString(16)}`;
 }
 
 async function query(
@@ -61,9 +64,9 @@ async function query(
         params,
       }) as Promise<Block | null>;
     } catch (error) {
-      console.error(
-        `provider.request failed: ${(error as Error).stack || (error as Error).message || error}`,
-      );
+      const message =
+        error instanceof Error ? (error.stack ?? error.message) : String(error);
+      console.error(`provider.request failed: ${message}`);
     }
   }
   return null;
