@@ -3,6 +3,9 @@ import { describe, expect, it } from 'vitest';
 import type { Log } from '../src/index.js';
 import { createTestSetup, timeout, deployLogEchoContract } from './util.js';
 
+const HEX_QUANTITY = /^0x[\da-f]+$/u;
+const ADDRESS = /^0x[\da-f]{40}$/u;
+
 describe('subscription middleware', () => {
   it('subscriptions - newHeads', async () => {
     const tools = createTestSetup();
@@ -19,7 +22,7 @@ describe('subscription middleware', () => {
       subResults.push(value);
     });
     const subId = sub.id;
-    expect(subId).toBeTypeOf('string');
+    expect(subId).toMatch(HEX_QUANTITY);
 
     // check sub
     expect(subResults).toHaveLength(0);
@@ -51,7 +54,7 @@ describe('subscription middleware', () => {
     const { request, subs, blockTracker } = tools;
 
     // deploy log-echo contract
-    const accounts = await request({
+    const accounts = await request<string[]>({
       method: 'eth_accounts',
       params: [],
     });
@@ -60,7 +63,7 @@ describe('subscription middleware', () => {
       tools,
       from: fromAcccount,
     });
-    expect(contractAddress).toBeTruthy();
+    expect(contractAddress).toMatch(ADDRESS);
     // deploy secondary "wrong" log contract
     const wrongContractAddress = (
       await deployLogEchoContract({ tools, from: fromAcccount })
@@ -86,10 +89,10 @@ describe('subscription middleware', () => {
 
     // verify subId
     const subId = sub.id;
-    expect(subId).toBeTypeOf('string');
+    expect(subId).toMatch(HEX_QUANTITY);
 
     // trigger matching log
-    const triggeringTxHash = await request({
+    const triggeringTxHash = await request<string>({
       method: 'eth_sendTransaction',
       params: [{ from: fromAcccount, to: contractAddress, data: targetTopic }],
     });
@@ -122,7 +125,7 @@ describe('subscription middleware', () => {
 
     // check subscription results
     expect(subResults).toHaveLength(1);
-    const matchingResults = subResults[0];
+    const matchingResults = subResults[0] as Log;
     expect(matchingResults.transactionHash).toBe(triggeringTxHash);
     expect(matchingResults.topics).toHaveLength(1);
     const matchedTopic = matchingResults.topics[0];
