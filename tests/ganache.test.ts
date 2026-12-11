@@ -1,6 +1,10 @@
 import { describe, expect, it } from 'vitest';
 
+import type { TestLog } from './util.js';
 import { createTestSetup, deployLogEchoContract } from './util.js';
+
+const HEX_QUANTITY = /^0x[\da-f]+$/u;
+const ADDRESS = /^0x[\da-f]{40}$/u;
 
 describe('eth filter middleware', () => {
   it('logFilter - basic', async () => {
@@ -8,7 +12,7 @@ describe('eth filter middleware', () => {
     const { request } = tools;
 
     // deploy log-echo contract
-    const accounts = await request({
+    const accounts = await request<string[]>({
       method: 'eth_accounts',
       params: [],
     });
@@ -17,13 +21,15 @@ describe('eth filter middleware', () => {
       tools,
       from: fromAccount,
     });
-    expect(contractAddress).toBeTruthy();
+    expect(contractAddress).toMatch(ADDRESS);
 
     // create filter
-    const blockNumber = await request({ method: 'eth_blockNumber' });
+    const blockNumber = await request<string>({
+      method: 'eth_blockNumber',
+    });
     const targetTopic =
       '0xaabbcce106361d4f6cd9098051596d565c1dbf7bc20b4c3acb3aaa4204aabbcc';
-    const filterId = await request({
+    const filterId = await request<string>({
       method: 'eth_newFilter',
       params: {
         address: contractAddress,
@@ -32,10 +38,10 @@ describe('eth filter middleware', () => {
         toBlock: 'latest',
       },
     });
-    expect(filterId).toBeTruthy();
+    expect(filterId).toMatch(HEX_QUANTITY);
 
     // trigger filter
-    const triggeringTxHash = await request({
+    const triggeringTxHash = await request<string>({
       method: 'eth_sendTransaction',
       params: [
         {
@@ -47,7 +53,7 @@ describe('eth filter middleware', () => {
     });
     await tools.trackNextBlock();
     // check filter
-    const filterChanges = await request({
+    const filterChanges = await request<TestLog[]>({
       method: 'eth_getFilterChanges',
       params: [filterId],
     });
@@ -66,7 +72,7 @@ describe('eth filter middleware', () => {
     const { request } = tools;
 
     // deploy log-echo contract
-    const accounts = await request({
+    const accounts = await request<string[]>({
       method: 'eth_accounts',
       params: [],
     });
@@ -75,13 +81,15 @@ describe('eth filter middleware', () => {
       tools,
       from: fromAcccount,
     });
-    expect(contractAddress).toBeTruthy();
+    expect(contractAddress).toMatch(ADDRESS);
 
     // create filter
-    const blockNumber = await request({ method: 'eth_blockNumber' });
+    const blockNumber = await request<string>({
+      method: 'eth_blockNumber',
+    });
     const targetTopic =
       '0x112233e106361d4f6cd9098051596d565c1dbf7bc20b4c3acb3aaa4204112233';
-    const filterId = await request({
+    const filterId = await request<string>({
       method: 'eth_newFilter',
       params: [
         {
@@ -92,7 +100,7 @@ describe('eth filter middleware', () => {
         },
       ],
     });
-    expect(filterId).toBeTruthy();
+    expect(filterId).toMatch(HEX_QUANTITY);
 
     // await multiple blocks
     await tools.forceNextBlock();
@@ -103,7 +111,7 @@ describe('eth filter middleware', () => {
     await tools.trackNextBlock();
 
     // trigger filter
-    const triggeringTxHash = await request({
+    const triggeringTxHash = await request<string>({
       method: 'eth_sendTransaction',
       params: [
         {
@@ -122,7 +130,7 @@ describe('eth filter middleware', () => {
     await tools.trackNextBlock();
 
     // check filter
-    const filterChanges = await request({
+    const filterChanges = await request<TestLog[]>({
       method: 'eth_getFilterChanges',
       params: [filterId],
     });
@@ -144,11 +152,11 @@ describe('eth filter middleware', () => {
     await tools.trackNextBlock();
 
     // create filter
-    const filterId = await request({ method: 'eth_newBlockFilter' });
-    expect(filterId).toBeTruthy();
+    const filterId = await request<string>({ method: 'eth_newBlockFilter' });
+    expect(filterId).toMatch(HEX_QUANTITY);
 
     // check filter
-    const filterChanges1 = await request({
+    const filterChanges1 = await request<string[]>({
       method: 'eth_getFilterChanges',
       params: [filterId],
     });
@@ -158,7 +166,7 @@ describe('eth filter middleware', () => {
     await tools.forceNextBlock();
     await tools.trackNextBlock();
     // check filter
-    const filterChanges2 = await request({
+    const filterChanges2 = await request<string[]>({
       method: 'eth_getFilterChanges',
       params: [filterId],
     });
@@ -166,7 +174,7 @@ describe('eth filter middleware', () => {
     const matchingFilter1 = filterChanges2[0];
     expect(matchingFilter1).toHaveLength(2 + 32 * 2);
     // check filter
-    const filterChanges3 = await request({
+    const filterChanges3 = await request<string[]>({
       method: 'eth_getFilterChanges',
       params: [filterId],
     });
@@ -179,7 +187,7 @@ describe('eth filter middleware', () => {
     await tools.trackNextBlock();
 
     // check filter
-    const filterChanges4 = await request({
+    const filterChanges4 = await request<string[]>({
       method: 'eth_getFilterChanges',
       params: [filterId],
     });
