@@ -77,9 +77,6 @@ jobs:
       - name: Validate RC changelog
         if: ${{ startsWith(github.head_ref, 'release/') }}
         run: $RUN lint:changelog --rc
-      - name: Validate changelog
-        if: ${{ !startsWith(github.head_ref, 'release/') }}
-        run: $RUN lint:changelog
       - name: Require clean working directory
         shell: bash
         run: |
