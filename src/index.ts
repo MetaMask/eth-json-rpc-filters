@@ -17,7 +17,15 @@ import { TxFilter } from './tx-filter.js';
 
 export type { Block } from './getBlocksForRange.js';
 export type { FilterProvider } from './types.js';
-export type { Log, LogFilterParams } from './log-filter.js';
+export type { BaseFilter, FilterType, FilterUpdate } from './base-filter.js';
+export type { BlockFilter } from './block-filter.js';
+export type {
+  Log,
+  LogFilter,
+  LogFilterParams,
+  NormalizedLogFilterParams,
+} from './log-filter.js';
+export type { TxFilter } from './tx-filter.js';
 
 /**
  * A filter that has been installed by the middleware, which assigns it an ID.

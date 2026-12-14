@@ -24,7 +24,7 @@ export type LogFilterParams = {
   topics?: (string | string[] | null)[];
 };
 
-type NormalizedLogFilterParams = {
+export type NormalizedLogFilterParams = {
   fromBlock: string;
   toBlock: string;
   address?: string[];
