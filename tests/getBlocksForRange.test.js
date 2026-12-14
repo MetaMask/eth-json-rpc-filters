@@ -1,11 +1,7 @@
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import getBlocksForRange from '../getBlocksForRange'
 
 describe('getBlocksForRange', () => {
-  afterEach(() => {
-    vi.restoreAllMocks()
-  })
-
   it('returns the block if there is no error', async () => {
     const request = vi.fn().mockReturnValueOnce('0x5c377193f05cb9aa0f44bcc77d05492f')
 
