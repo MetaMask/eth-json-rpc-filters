@@ -58,12 +58,12 @@ async function query(
       // retried. It is not awaited, to keep the behaviour from before the
       // migration.
       // oxlint-disable-next-line typescript/return-await
-      return provider.request({
+      return provider.request<Json[], Block | null>({
         id: 1,
         jsonrpc: '2.0',
         method,
         params,
-      }) as Promise<Block | null>;
+      });
     } catch (error) {
       const message =
         error instanceof Error ? (error.stack ?? error.message) : String(error);
