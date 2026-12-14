@@ -3,9 +3,6 @@
     "id-denylist": {
       "count": 2
     },
-    "typescript/no-unnecessary-type-assertion": {
-      "count": 1
-    },
     "typescript/prefer-nullish-coalescing": {
       "count": 2
     },
