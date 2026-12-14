@@ -22,6 +22,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Bump `@metamask/safe-event-emitter` from `^3.0.0` to `^3.1.3` ([#230](https://github.com/MetaMask/eth-json-rpc-filters/pull/230))
 
 ### Fixed
+
 - Fix the transaction filter (`eth_newPendingTransactionFilter`) to query the blocks up to the new block instead of up to the old block, so that it returns the transactions of new blocks ([#235](https://github.com/MetaMask/eth-json-rpc-filters/pull/235))
 
 ## [9.0.0]
