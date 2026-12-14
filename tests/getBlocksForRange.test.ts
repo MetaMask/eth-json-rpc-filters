@@ -1,13 +1,9 @@
 import type { InternalProvider } from '@metamask/eth-json-rpc-provider';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
 import { getBlocksForRange } from '../src/getBlocksForRange.js';
 
 describe('getBlocksForRange', () => {
-  afterEach(() => {
-    vi.restoreAllMocks();
-  });
-
   it('returns the block if there is no error', async () => {
     const request = vi
       .fn()
