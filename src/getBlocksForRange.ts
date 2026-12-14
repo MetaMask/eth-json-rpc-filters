@@ -1,5 +1,6 @@
-import type { FilterProvider } from './types.js';
 import type { Json } from '@metamask/utils';
+
+import type { FilterProvider } from './types.js';
 
 export type Block = {
   hash: string;
