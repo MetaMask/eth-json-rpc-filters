@@ -74,6 +74,10 @@ async function query(
     try {
       // Type assertion: the provider resolves with `Json`, which is the block
       // that `eth_getBlockByNumber` returns.
+      // TODO: This should be `return await`, so that a rejected request is
+      // retried. It is not awaited, to keep the behaviour from before the
+      // migration.
+      // oxlint-disable-next-line typescript/return-await
       return provider.request({
         id: 1,
         jsonrpc: '2.0',

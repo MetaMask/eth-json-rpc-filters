@@ -154,7 +154,7 @@ export function createSubscriptionMiddleware({
       filter.on('update', (result) => _emitSubscriptionResult(id, result));
       return {
         type: subscriptionType,
-        destroy: async () => {
+        destroy: async (): Promise<boolean> => {
           return await filterManager.uninstallFilter(filter.idHex);
         },
       };
