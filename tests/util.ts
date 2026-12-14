@@ -143,10 +143,10 @@ function createSubGenerator({
   engine: JsonRpcEngine;
 }): TestSubscriptionGenerator {
   return async function (...args: unknown[]): Promise<TestSubscription> {
-    const id = (await provider.request({
+    const id = await provider.request<Json[], string>({
       method: 'eth_subscribe',
       params: [subType, ...args] as Json[],
-    })) as string;
+    });
     return createNewSub({ id, provider, engine });
   };
 }
