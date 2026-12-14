@@ -1,5 +1,4 @@
 import type { BlockTracker } from '@metamask/eth-block-tracker';
-import type { FilterProvider } from './types.js';
 import {
   createAsyncMiddleware,
   createScaffoldMiddleware,
@@ -14,6 +13,7 @@ import { hexToInt, intToHex } from './hexUtils.js';
 import { LogFilter } from './log-filter.js';
 import type { LogFilterParams } from './log-filter.js';
 import { TxFilter } from './tx-filter.js';
+import type { FilterProvider } from './types.js';
 
 export type { Block } from './getBlocksForRange.js';
 export type { FilterProvider } from './types.js';

@@ -1,5 +1,4 @@
 import type { BlockTracker } from '@metamask/eth-block-tracker';
-import type { FilterProvider } from './types.js';
 import {
   createAsyncMiddleware,
   createScaffoldMiddleware,
@@ -15,6 +14,7 @@ import { incrementHexInt, unsafeRandomBytes } from './hexUtils.js';
 import { createEthFilterMiddleware } from './index.js';
 import type { InstalledFilter } from './index.js';
 import type { LogFilterParams } from './log-filter.js';
+import type { FilterProvider } from './types.js';
 
 // The request and response types are taken from the engine, since the engine
 // may depend on a different version of `@metamask/utils`.
