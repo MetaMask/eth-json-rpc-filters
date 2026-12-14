@@ -99,6 +99,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@lavamoat/preinstall-always-fail@npm:^3.0.2":
+  version: 3.0.2
+  resolution: "@lavamoat/preinstall-always-fail@npm:3.0.2"
+  checksum: 10/5ef0eacca60495898f30ff10c352a936c9302adf307c5efcd5e5a7cb2865a0d2ffe06edd121a49b27543f7dc2006f9331cf1a12a96c64151de2cb55eb948dff7
+  languageName: node
+  linkType: hard
+
 "@ljharb/resumer@npm:^0.0.1":
   version: 0.0.1
   resolution: "@ljharb/resumer@npm:0.0.1"
@@ -168,6 +175,7 @@ __metadata:
   resolution: "@metamask/eth-json-rpc-filters@workspace:."
   dependencies:
     "@lavamoat/allow-scripts": "npm:^5.1.0"
+    "@lavamoat/preinstall-always-fail": "npm:^3.0.2"
     "@metamask/auto-changelog": "npm:^7.1.0"
     "@metamask/eth-block-tracker": "npm:^11.0.1"
     "@metamask/eth-json-rpc-middleware": "npm:^15.0.0"
