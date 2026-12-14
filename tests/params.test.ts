@@ -2,7 +2,7 @@ import type { BlockTracker } from '@metamask/eth-block-tracker';
 import { JsonRpcEngine } from '@metamask/json-rpc-engine';
 import { describe, expect, it, vi } from 'vitest';
 
-import createSubscriptionMiddleware from '../src/subscriptionManager.js';
+import { createSubscriptionMiddleware } from '../src/subscriptionManager.js';
 import type { FilterProvider } from '../src/types.js';
 
 /**
@@ -37,7 +37,7 @@ function createSubscriptionEngine(): (
       method,
       params,
     } as never);
-    return response as { result?: unknown; error?: { message: string } };
+    return response;
   };
 }
 
