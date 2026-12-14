@@ -36,7 +36,9 @@ export type InstalledFilter<Filter extends BaseFilter = BaseFilter> = Filter & {
 };
 
 export type EthFilterMiddleware = JsonRpcMiddleware<JsonRpcParams, Json> & {
-  newLogFilter: (params?: LogFilterParams) => Promise<InstalledFilter<LogFilter>>;
+  newLogFilter: (
+    params?: LogFilterParams,
+  ) => Promise<InstalledFilter<LogFilter>>;
   newBlockFilter: () => Promise<InstalledFilter<BlockFilter>>;
   newPendingTransactionFilter: () => Promise<InstalledFilter<TxFilter>>;
   uninstallFilter: (filterIndexHex: string) => Promise<boolean>;
