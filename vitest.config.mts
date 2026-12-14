@@ -17,6 +17,10 @@ export default defineConfig({
     // more than the default timeout.
     testTimeout: 30_000,
 
+    // Restore the original implementation of spied-on functions between tests,
+    // so a spy cannot leak from one test into the next.
+    restoreMocks: true,
+
     coverage: {
       enabled: true,
 
