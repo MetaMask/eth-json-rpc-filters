@@ -8,11 +8,12 @@ import type { JsonRpcMiddleware } from '@metamask/json-rpc-engine';
 import SafeEventEmitter from '@metamask/safe-event-emitter';
 import type { Json, JsonRpcParams } from '@metamask/utils';
 
-import type { BaseFilter, FilterUpdate } from './base-filter.js';
+import type { FilterUpdate } from './base-filter.js';
 import { getBlocksForRange } from './getBlocksForRange.js';
 import type { Block } from './getBlocksForRange.js';
 import { incrementHexInt, unsafeRandomBytes } from './hexUtils.js';
 import { createEthFilterMiddleware } from './index.js';
+import type { InstalledFilter } from './index.js';
 import type { LogFilterParams } from './log-filter.js';
 
 // The request and response types are taken from the engine, since the engine
@@ -72,7 +73,11 @@ export function createSubscriptionMiddleware({
       throw new Error('SubscriptionManager - attempting to use after destroying');
     }
 
-    const [subscriptionType, filterParams] = req.params as unknown as [string, LogFilterParams?];
+    // Indexed access (rather than destructuring) is used, so that object
+    // params, which some callers pass, are not rejected as non-iterable.
+    const params = req.params as unknown as [string, LogFilterParams?];
+    const subscriptionType = params[0];
+    const filterParams = params[1];
     // subId is 16 byte hex string
     const subId = unsafeRandomBytes(16);
 
@@ -132,13 +137,13 @@ export function createSubscriptionMiddleware({
       filter,
     }: {
       subId: string;
-      filter: BaseFilter;
+      filter: InstalledFilter;
     }): Subscription {
       filter.on('update', (result) => _emitSubscriptionResult(id, result));
       return {
         type: subscriptionType,
         destroy: async () => {
-          return await filterManager.uninstallFilter(filter.idHex as string);
+          return await filterManager.uninstallFilter(filter.idHex);
         },
       };
     }
@@ -152,7 +157,10 @@ export function createSubscriptionMiddleware({
       throw new Error('SubscriptionManager - attempting to use after destroying');
     }
 
-    const [id] = req.params as [string];
+    // Indexed access (rather than destructuring) is used, so that object
+    // params, which some callers pass, are not rejected as non-iterable.
+    const params = req.params as unknown as [string];
+    const id = params[0];
     const subscription = subscriptions[id];
     // if missing, return "false" to indicate it was not removed
     if (!subscription) {

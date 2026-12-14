@@ -19,10 +19,18 @@ export type { Block } from './getBlocksForRange.js';
 export type { FilterProvider } from './types.js';
 export type { Log, LogFilterParams } from './log-filter.js';
 
+/**
+ * A filter that has been installed by the middleware, which assigns it an ID.
+ */
+export type InstalledFilter<Filter extends BaseFilter = BaseFilter> = Filter & {
+  id: number;
+  idHex: string;
+};
+
 export type EthFilterMiddleware = JsonRpcMiddleware<JsonRpcParams, Json> & {
-  newLogFilter: (params?: LogFilterParams) => Promise<LogFilter>;
-  newBlockFilter: () => Promise<BlockFilter>;
-  newPendingTransactionFilter: () => Promise<TxFilter>;
+  newLogFilter: (params?: LogFilterParams) => Promise<InstalledFilter<LogFilter>>;
+  newBlockFilter: () => Promise<InstalledFilter<BlockFilter>>;
+  newPendingTransactionFilter: () => Promise<InstalledFilter<TxFilter>>;
   uninstallFilter: (filterIndexHex: string) => Promise<boolean>;
   getFilterChanges: (filterIndexHex: string) => Promise<unknown[]>;
   getFilterLogs: (filterIndexHex: string) => Promise<unknown[]>;
@@ -118,22 +126,20 @@ export function createEthFilterMiddleware({
   // new filters
   //
 
-  async function newLogFilter(params?: LogFilterParams): Promise<LogFilter> {
-    const filter = new LogFilter({ provider, params });
-    await installFilter(filter);
-    return filter;
+  async function newLogFilter(
+    params?: LogFilterParams,
+  ): Promise<InstalledFilter<LogFilter>> {
+    return await installFilter(new LogFilter({ provider, params }));
   }
 
-  async function newBlockFilter(): Promise<BlockFilter> {
-    const filter = new BlockFilter({ provider });
-    await installFilter(filter);
-    return filter;
+  async function newBlockFilter(): Promise<InstalledFilter<BlockFilter>> {
+    return await installFilter(new BlockFilter({ provider }));
   }
 
-  async function newPendingTransactionFilter(): Promise<TxFilter> {
-    const filter = new TxFilter({ provider });
-    await installFilter(filter);
-    return filter;
+  async function newPendingTransactionFilter(): Promise<
+    InstalledFilter<TxFilter>
+  > {
+    return await installFilter(new TxFilter({ provider }));
   }
 
   //
@@ -184,19 +190,23 @@ export function createEthFilterMiddleware({
   // utils
   //
 
-  async function installFilter(filter: AnyFilter): Promise<number> {
+  async function installFilter<Filter extends AnyFilter>(
+    filter: Filter,
+  ): Promise<InstalledFilter<Filter>> {
     const prevFilterCount = Object.keys(filters).length;
     // install filter
     const currentBlock = await blockTracker.getLatestBlock();
     await filter.initialize({ currentBlock });
     filterIndex += 1;
-    filters[filterIndex] = filter;
-    filter.id = filterIndex;
-    filter.idHex = intToHex(filterIndex);
+    const installedFilter = Object.assign(filter, {
+      id: filterIndex,
+      idHex: intToHex(filterIndex),
+    });
+    filters[filterIndex] = installedFilter;
     // update block tracker subs
     const newFilterCount = Object.keys(filters).length;
     updateBlockTrackerSubs({ prevFilterCount, newFilterCount });
-    return filterIndex;
+    return installedFilter;
   }
 
   async function uninstallFilter(index: number): Promise<void> {
@@ -237,11 +247,11 @@ export default createEthFilterMiddleware;
 
 // helper for turning filter constructors into rpc middleware
 function toFilterCreationMiddleware<Params extends unknown[]>(
-  createFilterFn: (...args: Params) => Promise<AnyFilter>,
+  createFilterFn: (...args: Params) => Promise<InstalledFilter>,
 ): JsonRpcMiddleware<JsonRpcParams, Json> {
   return toAsyncRpcMiddleware(async (...args: Params) => {
     const filter = await createFilterFn(...args);
-    return intToHex(filter.id as number);
+    return filter.idHex;
   });
 }
 

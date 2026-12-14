@@ -12,6 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - The package now has an `exports` map. Only `@metamask/eth-json-rpc-filters`, `@metamask/eth-json-rpc-filters/subscriptionManager` and `@metamask/eth-json-rpc-filters/subscriptionManager.js` can be imported.
   - Both entry points keep their default export, and now also have a named export (`createEthFilterMiddleware` and `createSubscriptionMiddleware`). With `require`, the function is now on `.default` or the named export.
   - The `provider` option is typed as `FilterProvider`, which only requires the `request` and `sendAsync` methods. This accepts providers with any middleware context, such as the one that `NetworkController` creates, which `InternalProvider` does not.
+  - The filter creation methods return an `InstalledFilter`, which has the `id` and `idHex` that the middleware assigns on installation, so the ID can be passed to `getFilterChanges`, `getFilterLogs` and `uninstallFilter` without a cast.
 - Remove `pify` dependency ([#235](https://github.com/MetaMask/eth-json-rpc-filters/pull/235))
 - Add `@metamask/eth-block-tracker` and `@metamask/utils` as dependencies, since their types are part of the public API ([#235](https://github.com/MetaMask/eth-json-rpc-filters/pull/235))
 - Bump `@metamask/safe-event-emitter` from `^3.0.0` to `^3.1.3` ([#230](https://github.com/MetaMask/eth-json-rpc-filters/pull/230))
