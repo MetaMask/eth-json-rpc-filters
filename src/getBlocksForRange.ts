@@ -1,4 +1,4 @@
-import type { InternalProvider } from '@metamask/eth-json-rpc-provider';
+import type { FilterProvider } from './types.js';
 import type { Json } from '@metamask/utils';
 
 export type Block = {
@@ -13,7 +13,7 @@ export async function getBlocksForRange({
   fromBlock,
   toBlock,
 }: {
-  provider: InternalProvider;
+  provider: FilterProvider;
   fromBlock?: string | null;
   toBlock: string;
 }): Promise<Block[]> {
@@ -44,7 +44,7 @@ function intToHex(int: number): string {
 }
 
 async function query(
-  provider: InternalProvider,
+  provider: FilterProvider,
   method: string,
   params: Json[],
 ): Promise<Block | null> {

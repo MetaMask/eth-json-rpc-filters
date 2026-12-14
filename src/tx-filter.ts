@@ -1,4 +1,4 @@
-import type { InternalProvider } from '@metamask/eth-json-rpc-provider';
+import type { FilterProvider } from './types.js';
 
 import { BaseFilter } from './base-filter.js';
 import type { FilterUpdate } from './base-filter.js';
@@ -8,17 +8,15 @@ import { incrementHexInt } from './hexUtils.js';
 export class TxFilter extends BaseFilter<string> {
   readonly type = 'tx';
 
-  readonly provider: InternalProvider;
+  readonly provider: FilterProvider;
 
-  constructor({ provider }: { provider: InternalProvider }) {
+  constructor({ provider }: { provider: FilterProvider }) {
     super();
     this.provider = provider;
   }
 
-  override async update({ oldBlock }: FilterUpdate): Promise<void> {
-    // `oldBlock` is not guaranteed to be set on the first sync, which this
-    // preserves from the JavaScript implementation.
-    const toBlock = oldBlock as string;
+  override async update({ oldBlock, newBlock }: FilterUpdate): Promise<void> {
+    const toBlock = newBlock;
     const fromBlock = incrementHexInt(oldBlock);
     const blocks = await getBlocksForRange({
       provider: this.provider,

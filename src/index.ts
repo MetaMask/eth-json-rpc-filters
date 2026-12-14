@@ -1,5 +1,5 @@
 import type { BlockTracker } from '@metamask/eth-block-tracker';
-import type { InternalProvider } from '@metamask/eth-json-rpc-provider';
+import type { FilterProvider } from './types.js';
 import {
   createAsyncMiddleware,
   createScaffoldMiddleware,
@@ -16,6 +16,7 @@ import type { LogFilterParams } from './log-filter.js';
 import { TxFilter } from './tx-filter.js';
 
 export type { Block } from './getBlocksForRange.js';
+export type { FilterProvider } from './types.js';
 export type { Log, LogFilterParams } from './log-filter.js';
 
 export type EthFilterMiddleware = JsonRpcMiddleware<JsonRpcParams, Json> & {
@@ -47,7 +48,7 @@ export function createEthFilterMiddleware({
   provider,
 }: {
   blockTracker: BlockTracker;
-  provider: InternalProvider;
+  provider: FilterProvider;
 }): EthFilterMiddleware {
   // create filter collection
   let filterIndex = 0;

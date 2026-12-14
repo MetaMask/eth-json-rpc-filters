@@ -1,5 +1,5 @@
 import type { BlockTracker } from '@metamask/eth-block-tracker';
-import type { InternalProvider } from '@metamask/eth-json-rpc-provider';
+import type { FilterProvider } from './types.js';
 import {
   createAsyncMiddleware,
   createScaffoldMiddleware,
@@ -46,7 +46,7 @@ export function createSubscriptionMiddleware({
   provider,
 }: {
   blockTracker: BlockTracker;
-  provider: InternalProvider;
+  provider: FilterProvider;
 }): { events: SafeEventEmitter; middleware: SubscriptionMiddleware } {
   // state and utilities for handling subscriptions
   const subscriptions: Record<string, Subscription> = {};

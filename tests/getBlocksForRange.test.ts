@@ -43,4 +43,26 @@ describe('getBlocksForRange', () => {
     expect(result).toStrictEqual([])
     expect(request).toHaveBeenCalledTimes(2)
   })
+
+  // `provider.request` returns a promise, so a failed request rejects instead
+  // of throwing, and the retry loop in `getBlocksForRange` does not catch it,
+  // because it does not await the request. This documents that existing
+  // behaviour, and should pass once it is fixed, at which point `.fails` can
+  // be removed.
+  it.fails('retries if the request rejects, and filters out null', async () => {
+    vi.spyOn(console, 'error').mockImplementation(() => undefined)
+    const request = vi
+      .fn()
+      .mockRejectedValueOnce(new Error('some error'))
+      .mockResolvedValueOnce(null)
+
+    const result = await getBlocksForRange({
+      provider: { request } as unknown as InternalProvider,
+      fromBlock: '0x1',
+      toBlock: '0x1',
+    })
+
+    expect(result).toStrictEqual([])
+    expect(request).toHaveBeenCalledTimes(2)
+  })
 })

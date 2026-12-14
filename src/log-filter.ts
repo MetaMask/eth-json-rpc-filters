@@ -1,5 +1,5 @@
 import EthQuery from '@metamask/eth-query';
-import type { InternalProvider } from '@metamask/eth-json-rpc-provider';
+import type { FilterProvider } from './types.js';
 
 import { BaseFilterWithHistory } from './base-filter-history.js';
 import type { FilterUpdate } from './base-filter.js';
@@ -42,11 +42,11 @@ export class LogFilter extends BaseFilterWithHistory<Log> {
     provider,
     params,
   }: {
-    provider?: InternalProvider;
+    provider?: FilterProvider;
     params?: LogFilterParams;
   }) {
     super();
-    this.ethQuery = new EthQuery(provider as InternalProvider);
+    this.ethQuery = new EthQuery(provider as FilterProvider);
     const { address, ...rest } = {
       fromBlock: 'latest',
       toBlock: 'latest',

@@ -11,9 +11,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **BREAKING:** Convert the package to TypeScript and ESM-only, and publish type declarations ([#235](https://github.com/MetaMask/eth-json-rpc-filters/pull/235))
   - The package now has an `exports` map. Only `@metamask/eth-json-rpc-filters`, `@metamask/eth-json-rpc-filters/subscriptionManager` and `@metamask/eth-json-rpc-filters/subscriptionManager.js` can be imported.
   - Both entry points keep their default export, and now also have a named export (`createEthFilterMiddleware` and `createSubscriptionMiddleware`). With `require`, the function is now on `.default` or the named export.
+  - The `provider` option is typed as `FilterProvider`, which only requires the `request` and `sendAsync` methods. This accepts providers with any middleware context, such as the one that `NetworkController` creates, which `InternalProvider` does not.
 - Remove `pify` dependency ([#235](https://github.com/MetaMask/eth-json-rpc-filters/pull/235))
-- Add `@metamask/eth-block-tracker`, `@metamask/eth-json-rpc-provider` and `@metamask/utils` as dependencies, since their types are part of the public API ([#235](https://github.com/MetaMask/eth-json-rpc-filters/pull/235))
+- Add `@metamask/eth-block-tracker` and `@metamask/utils` as dependencies, since their types are part of the public API ([#235](https://github.com/MetaMask/eth-json-rpc-filters/pull/235))
 - Bump `@metamask/safe-event-emitter` from `^3.0.0` to `^3.1.3` ([#230](https://github.com/MetaMask/eth-json-rpc-filters/pull/230))
+
+### Fixed
+- Fix the transaction filter (`eth_newPendingTransactionFilter`) to query the blocks up to the new block instead of up to the old block, so that it returns the transactions of new blocks ([#235](https://github.com/MetaMask/eth-json-rpc-filters/pull/235))
 
 ## [9.0.0]
 ### Changed

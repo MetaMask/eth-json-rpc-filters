@@ -1,4 +1,4 @@
-import type { InternalProvider } from '@metamask/eth-json-rpc-provider';
+import type { FilterProvider } from './types.js';
 
 import { BaseFilter } from './base-filter.js';
 import type { FilterUpdate } from './base-filter.js';
@@ -8,9 +8,9 @@ import { incrementHexInt } from './hexUtils.js';
 export class BlockFilter extends BaseFilter<string> {
   readonly type = 'block';
 
-  readonly provider: InternalProvider;
+  readonly provider: FilterProvider;
 
-  constructor({ provider }: { provider: InternalProvider }) {
+  constructor({ provider }: { provider: FilterProvider }) {
     super();
     this.provider = provider;
   }
