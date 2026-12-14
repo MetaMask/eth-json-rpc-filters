@@ -50,7 +50,7 @@ describe('eth filter middleware', () => {
     expect(filterChanges).toHaveLength(1)
     const matchingFilter = filterChanges[0]
     expect(matchingFilter.transactionHash).toBe(triggeringTxHash)
-    expect(matchingFilter.topics.length).toBe(1)
+    expect(matchingFilter.topics).toHaveLength(1)
     const matchedTopic = matchingFilter.topics[0]
     expect(matchedTopic).toBe(targetTopic)
 
@@ -117,7 +117,7 @@ describe('eth filter middleware', () => {
     expect(filterChanges).toHaveLength(1)
     const matchingFilter = filterChanges[0]
     expect(matchingFilter.transactionHash).toBe(triggeringTxHash)
-    expect(matchingFilter.topics.length).toBe(1)
+    expect(matchingFilter.topics).toHaveLength(1)
     const matchedTopic = matchingFilter.topics[0]
     expect(matchedTopic).toBe(targetTopic)
 

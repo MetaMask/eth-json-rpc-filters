@@ -21,8 +21,7 @@ describe('subscription middleware', () => {
       subResults.push(value)
     })
     const subId = sub.id
-    expect(subId).toBeTruthy()
-    expect(typeof subId).toBe('string')
+    expect(subId).toBeTypeOf('string')
 
     // check sub
     expect(subResults).toHaveLength(0)
@@ -77,8 +76,7 @@ describe('subscription middleware', () => {
 
     // verify subId
     const subId = sub.id
-    expect(subId).toBeTruthy()
-    expect(typeof subId).toBe('string')
+    expect(subId).toBeTypeOf('string')
 
     // trigger matching log
     const triggeringTxHash = await request({
@@ -112,7 +110,7 @@ describe('subscription middleware', () => {
     expect(subResults).toHaveLength(1)
     const matchingResults = subResults[0]
     expect(matchingResults.transactionHash).toBe(triggeringTxHash)
-    expect(matchingResults.topics.length).toBe(1)
+    expect(matchingResults.topics).toHaveLength(1)
     const matchedTopic = matchingResults.topics[0]
     expect(matchedTopic).toBe(targetTopic)
 
