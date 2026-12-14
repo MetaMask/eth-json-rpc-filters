@@ -10,30 +10,38 @@ export default defineConfig({
     // explicitly enabled with `yarn test:watch`.
     watch: false,
 
+    // The files to include in the test run.
     include: ['tests/**/*.test.js'],
 
-    // The ganache-backed tests mine blocks and poll for them.
+    // The ganache-backed tests mine blocks and poll for them, so they need
+    // more than the default timeout.
     testTimeout: 30_000,
 
-    mockReset: true,
-    restoreMocks: true,
-    unstubGlobals: true,
-
     coverage: {
-      enabled: false,
+      enabled: true,
 
-      // Use `istanbul`, as core does.
+      // Configure the coverage provider. We use `istanbul` here, because it
+      // is more stable than `v8`.
       provider: 'istanbul',
-      include: ['*.js'],
-      exclude: ['vitest.config.mts'],
-      reporter: ['text', 'html', 'json-summary', 'lcovonly'],
 
-      // Floors set from the coverage at the time of the Vitest migration.
+      // The files to include in the coverage report.
+      include: ['*.js'],
+
+      // The files to exclude from the coverage report.
+      exclude: ['vitest.config.mts'],
+
+      // Coverage thresholds. If the coverage is below these thresholds, the
+      // test will fail.
       thresholds: {
-        branches: 42,
-        functions: 52,
-        lines: 59,
-        statements: 56,
+        // Auto-update the coverage thresholds. When this is enabled, the
+        // thresholds will be updated automatically when the coverage is
+        // above the current thresholds.
+        autoUpdate: true,
+
+        branches: 42.57,
+        functions: 52.43,
+        lines: 59.46,
+        statements: 56.02,
       },
     },
   },
