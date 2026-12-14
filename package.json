@@ -35,10 +35,10 @@
     "@metamask/eth-block-tracker": "^16.1.0",
     "@metamask/eth-json-rpc-middleware": "^26.1.0",
     "@metamask/eth-json-rpc-provider": "^7.1.0",
-    "@vitest/coverage-v8": "5.0.3",
+    "@vitest/coverage-istanbul": "^5.1.2",
     "ganache": "^7.9.2",
-    "vite": "^8.0.8",
-    "vitest": "5.0.3"
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
   },
   "repository": {
     "type": "git",

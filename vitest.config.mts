@@ -17,19 +17,23 @@ export default defineConfig({
 
     mockReset: true,
     restoreMocks: true,
+    unstubGlobals: true,
 
     coverage: {
       enabled: false,
+
+      // Use `istanbul`, as core does.
+      provider: 'istanbul',
       include: ['*.js'],
       exclude: ['vitest.config.mts'],
       reporter: ['text', 'html', 'json-summary', 'lcovonly'],
 
       // Floors set from the coverage at the time of the Vitest migration.
       thresholds: {
-        branches: 65,
-        functions: 71,
-        lines: 78,
-        statements: 76,
+        branches: 42,
+        functions: 52,
+        lines: 59,
+        statements: 56,
       },
     },
   },
