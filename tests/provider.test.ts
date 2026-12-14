@@ -4,6 +4,8 @@ import { describe, expectTypeOf, it } from 'vitest';
 
 import type { FilterProvider } from '../src/types.js';
 
+// These assertions are checked by the type checker (`yarn lint:tsc`), not at
+// runtime.
 describe('FilterProvider', () => {
   it('accepts a provider with the default middleware context', () => {
     expectTypeOf<InternalProvider>().toExtend<FilterProvider>();
