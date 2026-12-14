@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
+import type { Mock } from 'vitest';
 
 import { TxFilter } from '../src/tx-filter.js';
 import type { FilterProvider } from '../src/types.js';
@@ -9,7 +10,18 @@ import type { FilterProvider } from '../src/types.js';
  *
  * @returns The provider and its `request` mock.
  */
-function createProvider() {
+type RequestMock = Mock<
+  (args: { params: unknown[] }) => Promise<{
+    hash: string;
+    parentHash: string;
+    transactions: string[];
+  }>
+>;
+
+function createProvider(): {
+  provider: FilterProvider;
+  request: RequestMock;
+} {
   const request = vi.fn(async ({ params }: { params: unknown[] }) => ({
     hash: `0xhash${String(params[0])}`,
     parentHash: '0x0',
