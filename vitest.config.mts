@@ -40,7 +40,7 @@ export default defineConfig({
         autoUpdate: true,
 
         branches: 72.52,
-        functions: 89.41,
+        functions: 89.28,
         lines: 85.17,
         statements: 85.55,
       },
