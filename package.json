@@ -11,14 +11,6 @@
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
     },
-    "./subscriptionManager": {
-      "types": "./dist/subscriptionManager.d.ts",
-      "default": "./dist/subscriptionManager.js"
-    },
-    "./subscriptionManager.js": {
-      "types": "./dist/subscriptionManager.d.ts",
-      "default": "./dist/subscriptionManager.js"
-    },
     "./package.json": "./package.json"
   },
   "engines": {

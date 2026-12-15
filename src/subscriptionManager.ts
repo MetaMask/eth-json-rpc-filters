@@ -17,8 +17,8 @@ import type { FilterUpdate } from './base-filter.js';
 import { getBlocksForRange } from './getBlocksForRange.js';
 import type { Block } from './getBlocksForRange.js';
 import { incrementHexInt, unsafeRandomBytes } from './hexUtils.js';
-import { createEthFilterMiddleware } from './index.js';
-import type { InstalledFilter } from './index.js';
+import { createEthFilterMiddleware } from './filterManager.js';
+import type { InstalledFilter } from './filterManager.js';
 import type { LogFilterParams } from './log-filter.js';
 
 type Subscription = {
@@ -195,8 +195,6 @@ export function createSubscriptionMiddleware({
     isDestroyed = true;
   }
 }
-
-export default createSubscriptionMiddleware;
 
 function normalizeBlock(block: Block | null | undefined) {
   if (block === null || block === undefined) {

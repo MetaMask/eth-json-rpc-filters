@@ -3,7 +3,7 @@ import { JsonRpcEngine } from '@metamask/json-rpc-engine';
 import { describe, expect, it, vi } from 'vitest';
 
 import type { FilterProvider } from '../src/types.js';
-import createSubscriptionMiddleware from '../src/subscriptionManager.js';
+import { createSubscriptionMiddleware } from '../src/index.js';
 
 /**
  * Create an engine with the subscription middleware, and a function that sends

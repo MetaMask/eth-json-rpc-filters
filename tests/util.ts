@@ -5,7 +5,7 @@ import { providerAsMiddleware } from '@metamask/eth-json-rpc-middleware'
 import { InternalProvider } from '@metamask/eth-json-rpc-provider'
 import Ganache from 'ganache'
 import createFilterMiddleware from '../src/index.js'
-import createSubscriptionMiddleware from '../src/subscriptionManager.js'
+import { createSubscriptionMiddleware } from '../src/index.js'
 
 type TestRequest = (payload: { method: string; params?: unknown }) => Promise<any>
 
