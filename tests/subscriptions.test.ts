@@ -70,7 +70,7 @@ describe('subscription middleware', () => {
     ).contractAddress;
 
     // create subscription
-    const subResults: Log[] = [];
+    const subResults: unknown[] = [];
     const blockNumber = await blockTracker.getLatestBlock();
     const targetTopic =
       '0xaabbcce106361d4f6cd9098051596d565c1dbf7bc20b4c3acb3aaa4204aabbcc';
