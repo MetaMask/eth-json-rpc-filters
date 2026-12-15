@@ -14,6 +14,8 @@ function createProvider(): {
   requestedBlocks: unknown[];
 } {
   const requestedBlocks: unknown[] = [];
+  // Type assertion: the stub only implements `request`, and returns a partial
+  // block with only the properties that the filter reads.
   const provider = {
     request: async ({ params }: { params: unknown[] }) => {
       requestedBlocks.push(params[0]);
