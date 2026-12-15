@@ -73,6 +73,8 @@ export function createEthFilterMiddleware({
   const mutex = new Mutex();
   const waitForFree = mutexMiddlewareWrapper({ mutex });
 
+  // Type assertion: the filter methods and `destroy` are assigned to the
+  // middleware below.
   const middleware = createScaffoldMiddleware({
     // install filters
     eth_newFilter: waitForFree(toFilterCreationMiddleware(newLogFilter)),
@@ -270,8 +272,11 @@ function toAsyncRpcMiddleware<Params extends unknown[]>(
   return createAsyncMiddleware(async (req, res) => {
     // `apply` is used (rather than a spread) so that object params, which
     // some callers pass, are treated as an empty argument list.
+    // Type assertion: the params are passed on as the arguments of the handler,
+    // which `JsonRpcParams` does not describe.
     // eslint-disable-next-line prefer-spread
     const result = await asyncFn.apply(null, req.params as unknown as Params);
+    // Type assertion: the handlers return `unknown`, but their results are JSON.
     res.result = result as Json;
   });
 }

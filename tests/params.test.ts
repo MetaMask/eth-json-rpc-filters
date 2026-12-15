@@ -15,6 +15,7 @@ function createSubscriptionEngine(): (
   method: string,
   params: unknown,
 ) => Promise<{ result?: unknown; error?: { message: string } }> {
+  // Type assertions: the stubs only implement the methods that are used.
   const blockTracker = {
     getLatestBlock: vi.fn(async () => '0x1'),
     on: vi.fn(),
@@ -31,12 +32,15 @@ function createSubscriptionEngine(): (
   let id = 0;
   return async (method, params) => {
     id += 1;
+    // Type assertion: the params are not valid JSON-RPC params on purpose, to
+    // test that params that are keyed by position are accepted.
     const response = await engine.handle({
       id,
       jsonrpc: '2.0',
       method,
       params,
     } as never);
+    // Type assertion: the response is either a result or an error.
     return response as { result?: unknown; error?: { message: string } };
   };
 }

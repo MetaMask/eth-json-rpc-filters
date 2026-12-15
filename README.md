@@ -15,9 +15,9 @@ Backed by an [eth-block-tracker](https://github.com/MetaMask/eth-block-tracker) 
 
 basic usage:
 ```ts
-import { createEthFilterMiddleware as createFilterMiddleware } from '@metamask/eth-json-rpc-filters'
+import { createEthFilterMiddleware } from '@metamask/eth-json-rpc-filters'
 
-const filterMiddleware = createFilterMiddleware({ blockTracker, provider })
+const filterMiddleware = createEthFilterMiddleware({ blockTracker, provider })
 engine.push(filterMiddleware)
 ```
 

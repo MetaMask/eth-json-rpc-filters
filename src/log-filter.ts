@@ -46,10 +46,14 @@ export class LogFilter extends BaseFilterWithHistory<Log> {
     params?: LogFilterParams;
   }) {
     super();
+    // Type assertion: the provider is optional in the options, but `EthQuery`
+    // needs it. The filter middleware always passes it.
     this.ethQuery = new EthQuery(provider as FilterProvider);
     const { address, ...rest } = {
       fromBlock: 'latest',
       toBlock: 'latest',
+      // Type assertions: these widen the types of the defaults, so that `params`
+      // can provide any address or topics.
       address: undefined as string | string[] | undefined,
       topics: [] as (string | string[] | null)[],
       ...params,
@@ -150,11 +154,14 @@ export class LogFilter extends BaseFilterWithHistory<Log> {
         ? topicPattern
         : [topicPattern];
       // check for wild card
+      // Type assertion: `includes` only accepts the topics, but `null` is the
+      // wild card.
       if (subtopicsToMatch.includes(null as never)) {
         return true;
       }
       // check each possible matching topic
       return subtopicsToMatch
+        // Type assertion: the wild card was handled above, so no topic is `null`.
         .map((topic) => (topic as string).toLowerCase())
         .includes(logTopic);
     });

@@ -1,11 +1,28 @@
 import type { FilterProvider } from './types.js';
-import type { Json } from '@metamask/utils';
+import type { Hex, Json } from '@metamask/utils';
 
+/**
+ * The block that `eth_getBlockByNumber` returns when the transactions are not
+ * included in full. Only the properties that this package uses are listed.
+ */
 export type Block = {
-  hash: string;
-  parentHash: string;
-  transactions: string[];
-  [key: string]: Json;
+  hash: Hex;
+  parentHash: Hex;
+  sha3Uncles: Hex;
+  miner: Hex;
+  stateRoot: Hex;
+  transactionsRoot: Hex;
+  receiptsRoot: Hex;
+  logsBloom: Hex;
+  difficulty: Hex;
+  number: Hex;
+  gasLimit: Hex;
+  gasUsed: Hex;
+  nonce: Hex;
+  mixHash: Hex;
+  timestamp: Hex;
+  extraData: Hex;
+  transactions: Hex[];
 };
 
 export async function getBlocksForRange({
@@ -39,7 +56,7 @@ function hexToInt(hexString: string): number {
   return Number.parseInt(hexString, 16);
 }
 
-function intToHex(int: number): string {
+function intToHex(int: number): Hex {
   return `0x${int.toString(16)}`;
 }
 
@@ -50,6 +67,8 @@ async function query(
 ): Promise<Block | null> {
   for (let i = 0; i < 3; i++) {
     try {
+      // Type assertion: the provider resolves with `Json`, which is the block
+      // that `eth_getBlockByNumber` returns.
       return provider.request({
         id: 1,
         jsonrpc: '2.0',

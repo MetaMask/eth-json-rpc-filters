@@ -10,6 +10,7 @@ import type { FilterProvider } from '../src/types.js';
  * @returns The middleware.
  */
 function createMiddleware(): ReturnType<typeof createEthFilterMiddleware> {
+  // Type assertions: the stubs only implement the methods that are used.
   const blockTracker = {
     getLatestBlock: vi.fn(async () => '0x1'),
     on: vi.fn(),
@@ -24,9 +25,6 @@ function createMiddleware(): ReturnType<typeof createEthFilterMiddleware> {
   return createEthFilterMiddleware({ blockTracker, provider });
 }
 
-// The types are checked by the type checker (`yarn lint:tsc`), not at runtime:
-// the installed filters can be passed on to the middleware methods without a
-// cast or a non-null assertion.
 describe('installed filters', () => {
   it('have an ID that can be used without a cast, for block filters', async () => {
     const middleware = createMiddleware();

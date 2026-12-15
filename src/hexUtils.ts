@@ -1,10 +1,14 @@
+import type { Hex } from '@metamask/utils';
+
 export function minBlockRef(...refs: string[]): string {
   const sortedRefs = sortBlockRefs(refs);
+  // Type assertion: at least one reference is passed.
   return sortedRefs[0] as string;
 }
 
 export function maxBlockRef(...refs: string[]): string {
   const sortedRefs = sortBlockRefs(refs);
+  // Type assertion: at least one reference is passed.
   return sortedRefs[sortedRefs.length - 1] as string;
 }
 
@@ -20,7 +24,7 @@ export function sortBlockRefs(refs: string[]): string[] {
   });
 }
 
-export function bnToHex(bn: { toString(radix: number): string }): string {
+export function bnToHex(bn: { toString(radix: number): string }): Hex {
   return `0x${bn.toString(16)}`;
 }
 
@@ -32,9 +36,6 @@ export function hexToInt(hexString: string): number;
 export function hexToInt(hexString: null | undefined): null | undefined;
 export function hexToInt(
   hexString: string | null | undefined,
-): number | null | undefined;
-export function hexToInt(
-  hexString: string | null | undefined,
 ): number | null | undefined {
   if (hexString === undefined || hexString === null) {
     return hexString;
@@ -42,14 +43,14 @@ export function hexToInt(
   return Number.parseInt(hexString, 16);
 }
 
-export function incrementHexInt(hexString: string): string;
+export function incrementHexInt(hexString: string): Hex;
 export function incrementHexInt(hexString: null | undefined): null | undefined;
 export function incrementHexInt(
   hexString: string | null | undefined,
-): string | null | undefined;
+): Hex | null | undefined;
 export function incrementHexInt(
   hexString: string | null | undefined,
-): string | null | undefined {
+): Hex | null | undefined {
   if (hexString === undefined || hexString === null) {
     return hexString;
   }
@@ -57,12 +58,9 @@ export function incrementHexInt(
   return intToHex(value + 1);
 }
 
-export function intToHex(int: number): string;
+export function intToHex(int: number): Hex;
 export function intToHex(int: null | undefined): null | undefined;
-export function intToHex(int: number | null | undefined): string | null | undefined;
-export function intToHex(
-  int: number | null | undefined,
-): string | null | undefined {
+export function intToHex(int: number | null | undefined): Hex | null | undefined {
   if (int === undefined || int === null) {
     return int;
   }

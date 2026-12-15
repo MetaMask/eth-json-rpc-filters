@@ -57,6 +57,7 @@ export function createSubscriptionMiddleware({
 
   // create subscriptionManager api object
   const events = new SafeEventEmitter();
+  // Type assertion: `destroy` is assigned to the middleware below.
   const middleware = createScaffoldMiddleware({
     eth_subscribe: createAsyncMiddleware(subscribe),
     eth_unsubscribe: createAsyncMiddleware(unsubscribe),
@@ -72,8 +73,9 @@ export function createSubscriptionMiddleware({
       throw new Error('SubscriptionManager - attempting to use after destroying');
     }
 
-    // Indexed access (rather than destructuring) is used, so that object
-    // params, which some callers pass, are not rejected as non-iterable.
+    // Type assertion: the params are typed as `JsonRpcParams`, but are read by
+    // position. Indexed access (rather than destructuring) is used, so that
+    // object params, which some callers pass, are not rejected as non-iterable.
     const params = req.params as unknown as [string, LogFilterParams?];
     const subscriptionType = params[0];
     const filterParams = params[1];
@@ -156,8 +158,9 @@ export function createSubscriptionMiddleware({
       throw new Error('SubscriptionManager - attempting to use after destroying');
     }
 
-    // Indexed access (rather than destructuring) is used, so that object
-    // params, which some callers pass, are not rejected as non-iterable.
+    // Type assertion: the params are typed as `JsonRpcParams`, but are read by
+    // position. Indexed access (rather than destructuring) is used, so that
+    // object params, which some callers pass, are not rejected as non-iterable.
     const params = req.params as unknown as [string];
     const id = params[0];
     const subscription = subscriptions[id];

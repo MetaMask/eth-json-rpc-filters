@@ -1,3 +1,5 @@
+import type { Hex } from '@metamask/utils';
+
 import type { FilterProvider } from './types.js';
 
 import { BaseFilter } from './base-filter.js';
@@ -5,7 +7,7 @@ import type { FilterUpdate } from './base-filter.js';
 import { getBlocksForRange } from './getBlocksForRange.js';
 import { incrementHexInt } from './hexUtils.js';
 
-export class BlockFilter extends BaseFilter<string> {
+export class BlockFilter extends BaseFilter<Hex> {
   readonly type = 'block';
 
   readonly provider: FilterProvider;
