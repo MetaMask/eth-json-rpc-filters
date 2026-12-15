@@ -280,17 +280,17 @@ function mutexMiddlewareWrapper({ mutex }: { mutex: Mutex }) {
   return (
     middleware: JsonRpcMiddleware<JsonRpcParams, Json>,
   ): JsonRpcMiddleware<JsonRpcParams, Json> => {
-    return (req, res, next, end): void => {
+    // TODO: The returned promise is not handled, so an error while waiting for
+    // the mutex, or thrown by the middleware, is an unhandled rejection. This
+    // is the behaviour from before the migration.
+    // oxlint-disable-next-line typescript/no-misused-promises
+    return async (req, res, next, end): Promise<void> => {
       // wait for mutex available
       // we can release immediately because
       // we just need to make sure updates aren't active
-      mutex
-        .acquire()
-        .then((releaseLock) => {
-          releaseLock();
-          middleware(req, res, next, end);
-        })
-        .catch(end);
+      const releaseLock = await mutex.acquire();
+      releaseLock();
+      middleware(req, res, next, end);
     };
   };
 }

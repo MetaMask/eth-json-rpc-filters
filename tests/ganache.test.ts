@@ -1,10 +1,8 @@
+import { isHexAddress, isStrictHexString } from '@metamask/utils';
 import { describe, expect, it } from 'vitest';
 
 import type { TestLog } from './util.js';
 import { createTestSetup, deployLogEchoContract } from './util.js';
-
-const HEX_QUANTITY = /^0x[\da-f]+$/u;
-const ADDRESS = /^0x[\da-f]{40}$/u;
 
 describe('eth filter middleware', () => {
   it('logFilter - basic', async () => {
@@ -21,7 +19,7 @@ describe('eth filter middleware', () => {
       tools,
       from: fromAccount,
     });
-    expect(contractAddress).toMatch(ADDRESS);
+    expect(isHexAddress(contractAddress)).toBe(true);
 
     // create filter
     const blockNumber = await request<string>({
@@ -38,7 +36,7 @@ describe('eth filter middleware', () => {
         toBlock: 'latest',
       },
     });
-    expect(filterId).toMatch(HEX_QUANTITY);
+    expect(isStrictHexString(filterId)).toBe(true);
 
     // trigger filter
     const triggeringTxHash = await request<string>({
@@ -81,7 +79,7 @@ describe('eth filter middleware', () => {
       tools,
       from: fromAcccount,
     });
-    expect(contractAddress).toMatch(ADDRESS);
+    expect(isHexAddress(contractAddress)).toBe(true);
 
     // create filter
     const blockNumber = await request<string>({
@@ -100,7 +98,7 @@ describe('eth filter middleware', () => {
         },
       ],
     });
-    expect(filterId).toMatch(HEX_QUANTITY);
+    expect(isStrictHexString(filterId)).toBe(true);
 
     // await multiple blocks
     await tools.forceNextBlock();
@@ -153,7 +151,7 @@ describe('eth filter middleware', () => {
 
     // create filter
     const filterId = await request<string>({ method: 'eth_newBlockFilter' });
-    expect(filterId).toMatch(HEX_QUANTITY);
+    expect(isStrictHexString(filterId)).toBe(true);
 
     // check filter
     const filterChanges1 = await request<string[]>({

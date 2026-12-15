@@ -1,10 +1,8 @@
+import { isHexAddress, isStrictHexString } from '@metamask/utils';
 import { describe, expect, it } from 'vitest';
 
 import type { Log } from '../src/index.js';
 import { createTestSetup, timeout, deployLogEchoContract } from './util.js';
-
-const HEX_QUANTITY = /^0x[\da-f]+$/u;
-const ADDRESS = /^0x[\da-f]{40}$/u;
 
 describe('subscription middleware', () => {
   it('subscriptions - newHeads', async () => {
@@ -22,7 +20,7 @@ describe('subscription middleware', () => {
       subResults.push(value);
     });
     const subId = sub.id;
-    expect(subId).toMatch(HEX_QUANTITY);
+    expect(isStrictHexString(subId)).toBe(true);
 
     // check sub
     expect(subResults).toHaveLength(0);
@@ -63,7 +61,7 @@ describe('subscription middleware', () => {
       tools,
       from: fromAcccount,
     });
-    expect(contractAddress).toMatch(ADDRESS);
+    expect(isHexAddress(contractAddress)).toBe(true);
     // deploy secondary "wrong" log contract
     const wrongContractAddress = (
       await deployLogEchoContract({ tools, from: fromAcccount })
@@ -89,7 +87,7 @@ describe('subscription middleware', () => {
 
     // verify subId
     const subId = sub.id;
-    expect(subId).toMatch(HEX_QUANTITY);
+    expect(isStrictHexString(subId)).toBe(true);
 
     // trigger matching log
     const triggeringTxHash = await request<string>({
@@ -125,6 +123,7 @@ describe('subscription middleware', () => {
 
     // check subscription results
     expect(subResults).toHaveLength(1);
+    // Type assertion: the notification result of a log subscription is a log.
     const matchingResults = subResults[0] as Log;
     expect(matchingResults.transactionHash).toBe(triggeringTxHash);
     expect(matchingResults.topics).toHaveLength(1);
