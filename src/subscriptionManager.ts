@@ -6,7 +6,12 @@ import {
 } from '@metamask/json-rpc-engine';
 import type { JsonRpcMiddleware } from '@metamask/json-rpc-engine';
 import SafeEventEmitter from '@metamask/safe-event-emitter';
-import type { Json, JsonRpcParams } from '@metamask/utils';
+import type {
+  Json,
+  JsonRpcParams,
+  JsonRpcRequest,
+  PendingJsonRpcResponse,
+} from '@metamask/utils';
 
 import type { FilterUpdate } from './base-filter.js';
 import { getBlocksForRange } from './getBlocksForRange.js';
@@ -15,12 +20,6 @@ import { incrementHexInt, unsafeRandomBytes } from './hexUtils.js';
 import { createEthFilterMiddleware } from './index.js';
 import type { InstalledFilter } from './index.js';
 import type { LogFilterParams } from './log-filter.js';
-
-// The request and response types are taken from the engine, since the engine
-// may depend on a different version of `@metamask/utils`.
-type AsyncMiddlewareHandler = Parameters<typeof createAsyncMiddleware>[0];
-type Request = Parameters<AsyncMiddlewareHandler>[0];
-type Response = Parameters<AsyncMiddlewareHandler>[1];
 
 type Subscription = {
   type: string;
@@ -66,8 +65,8 @@ export function createSubscriptionMiddleware({
   return { events, middleware };
 
   async function subscribe(
-    req: Request,
-    res: Response,
+    req: JsonRpcRequest,
+    res: PendingJsonRpcResponse,
   ): Promise<void> {
     if (isDestroyed) {
       throw new Error('SubscriptionManager - attempting to use after destroying');
@@ -150,8 +149,8 @@ export function createSubscriptionMiddleware({
   }
 
   async function unsubscribe(
-    req: Request,
-    res: Response,
+    req: JsonRpcRequest,
+    res: PendingJsonRpcResponse,
   ): Promise<void> {
     if (isDestroyed) {
       throw new Error('SubscriptionManager - attempting to use after destroying');
