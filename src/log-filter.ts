@@ -110,7 +110,7 @@ export class LogFilter extends BaseFilterWithHistory<Log> {
   }
 
   async _fetchLogs(params: NormalizedLogFilterParams): Promise<Log[]> {
-    return new Promise((resolve, reject) => {
+    return await new Promise((resolve, reject) => {
       this.ethQuery.getLogs(params, (error: unknown, logs: Log[]) =>
         // The error is forwarded as is, so that errors from the provider, which
         // are not always `Error` instances, keep their properties (e.g. `code`).
