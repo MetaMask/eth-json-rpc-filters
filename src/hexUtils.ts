@@ -2,14 +2,12 @@ import type { Hex } from '@metamask/byte-utils';
 
 export function minBlockRef(...refs: string[]): string {
   const sortedRefs = sortBlockRefs(refs);
-  // Type assertion: at least one reference is passed.
-  return sortedRefs[0] as string;
+  return sortedRefs[0];
 }
 
 export function maxBlockRef(...refs: string[]): string {
   const sortedRefs = sortBlockRefs(refs);
-  // Type assertion: at least one reference is passed.
-  return sortedRefs[sortedRefs.length - 1] as string;
+  return sortedRefs[sortedRefs.length - 1];
 }
 
 export function sortBlockRefs(refs: string[]): string[] {
