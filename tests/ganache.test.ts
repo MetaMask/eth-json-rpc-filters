@@ -1,4 +1,5 @@
-import { isHexAddress, isStrictHexString } from '@metamask/utils';
+import { isStrictHexString } from '@metamask/byte-utils';
+import { isHexAddress } from '@metamask/utils';
 import { describe, expect, it } from 'vitest';
 
 import type { TestLog } from './util.js';

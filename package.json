@@ -61,6 +61,7 @@
     "@lavamoat/allow-scripts": "^5.1.1",
     "@lavamoat/preinstall-always-fail": "^3.0.2",
     "@metamask/auto-changelog": "^7.1.0",
+    "@metamask/byte-utils": "^0.1.0",
     "@metamask/eth-json-rpc-middleware": "^26.1.0",
     "@metamask/eth-json-rpc-provider": "^7.1.0",
     "@metamask/oxlint-config": "^0.2.0",
