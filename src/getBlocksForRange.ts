@@ -1,5 +1,6 @@
 import type { FilterProvider } from './types.js';
-import type { Hex, Json } from '@metamask/utils';
+import type { Hex } from '@metamask/byte-utils';
+import type { Json } from '@metamask/utils';
 
 /**
  * The block that `eth_getBlockByNumber` returns when the transactions are not
