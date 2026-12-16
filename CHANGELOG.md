@@ -9,28 +9,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [10.0.0]
 
-### Uncategorized
-
-- docs: document the exported types and methods and require the documentation with TypeDoc ([#251](https://github.com/MetaMask/eth-json-rpc-filters/pull/251))
-- ci: align the workflows with the module template ([#245](https://github.com/MetaMask/eth-json-rpc-filters/pull/245))
-- chore: run scripts through LavaMoat and harden the Yarn config ([#244](https://github.com/MetaMask/eth-json-rpc-filters/pull/244))
-- chore: add constraints, knip and changelog checks ([#243](https://github.com/MetaMask/eth-json-rpc-filters/pull/243))
-- chore: add oxlint ([#237](https://github.com/MetaMask/eth-json-rpc-filters/pull/237))
-- chore: format with oxfmt ([#236](https://github.com/MetaMask/eth-json-rpc-filters/pull/236))
-- refactor: move sources into src ([#234](https://github.com/MetaMask/eth-json-rpc-filters/pull/234))
-- chore: migrate tests to Vitest ([#231](https://github.com/MetaMask/eth-json-rpc-filters/pull/231))
-- refactor: rename test directory and files to match core ([#232](https://github.com/MetaMask/eth-json-rpc-filters/pull/232))
-- chore: migrate to Yarn 4 ([#228](https://github.com/MetaMask/eth-json-rpc-filters/pull/228))
-- ci: migrate publish-preview to the OIDC workflow_dispatch workflow ([#241](https://github.com/MetaMask/eth-json-rpc-filters/pull/241))
-- ci: add preview build publishing ([#239](https://github.com/MetaMask/eth-json-rpc-filters/pull/239))
-- Partially sync GitHub workflows with module template ([#221](https://github.com/MetaMask/eth-json-rpc-filters/pull/221))
-- chore: add workflow_dispatch to security-code-scanner ([#219](https://github.com/MetaMask/eth-json-rpc-filters/pull/219))
-- yarn.lock: bump @metamask/safe-event-emitter from 3.1.1 to 3.1.2 ([#199](https://github.com/MetaMask/eth-json-rpc-filters/pull/199))
-- yarn.lock: bump @metamask/eth-block-tracker from 11.0.1 to 11.0.2 ([#198](https://github.com/MetaMask/eth-json-rpc-filters/pull/198))
-- yarn.lock: bump @metamask/eth-json-rpc-provider from 4.1.5 to 4.1.6 ([#202](https://github.com/MetaMask/eth-json-rpc-filters/pull/202))
-- yarn.lock: Bump @metamask/json-rpc-engine from 10.0.0 to 10.0.1 ([#203](https://github.com/MetaMask/eth-json-rpc-filters/pull/203))
-- build(deps-dev): bump @metamask/eth-json-rpc-middleware ([#197](https://github.com/MetaMask/eth-json-rpc-filters/pull/197))
-
 ### Added
 
 - Publish type declarations as a part of migrating this package to TypeScript ([#235](https://github.com/MetaMask/eth-json-rpc-filters/pull/235))
