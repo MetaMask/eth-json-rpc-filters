@@ -6,23 +6,31 @@ import { createEthFilterMiddleware } from '../src/index.js';
 import type { FilterProvider } from '../src/types.js';
 
 /**
- * Create the filter middleware with a block tracker that is a real event
- * emitter, so that the listeners it holds can be counted.
+ * A block tracker that is a real event emitter, so that the listeners it holds
+ * can be counted.
+ */
+class TestBlockTracker extends EventEmitter {
+  getLatestBlock = vi.fn(async () => '0x1');
+}
+
+/**
+ * Create the filter middleware with a test block tracker and a stub provider.
  *
  * @returns The middleware and the block tracker.
  */
 function createMiddleware(): {
   middleware: ReturnType<typeof createEthFilterMiddleware>;
-  blockTracker: EventEmitter;
+  blockTracker: TestBlockTracker;
 } {
-  const blockTracker = Object.assign(new EventEmitter(), {
-    getLatestBlock: vi.fn(async () => '0x1'),
-  });
+  const blockTracker = new TestBlockTracker();
+  // Type assertion: the stub only implements `request`, which is not called.
   const provider = {
     request: vi.fn(async () => null),
   } as unknown as FilterProvider;
   return {
     middleware: createEthFilterMiddleware({
+      // Type assertion: the test block tracker only implements what the
+      // middleware uses, which is `getLatestBlock` and the event methods.
       blockTracker: blockTracker as unknown as BlockTracker,
       provider,
     }),
