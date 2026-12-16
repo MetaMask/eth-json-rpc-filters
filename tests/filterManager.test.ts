@@ -1,18 +1,16 @@
 import type { BlockTracker } from '@metamask/eth-block-tracker';
 import { JsonRpcEngine } from '@metamask/json-rpc-engine';
+import { Mutex } from 'async-mutex';
 import { describe, expect, it, vi } from 'vitest';
 
 import { createEthFilterMiddleware } from '../src/index.js';
 import type { FilterProvider } from '../src/types.js';
 
-vi.mock('async-mutex', () => ({
-  Mutex: class {
-    acquire = vi.fn().mockRejectedValue(new Error('Mutex failed'));
-  },
-}));
-
-describe('filter middleware mutex', () => {
+describe('createEthFilterMiddleware', () => {
   it('responds with an error when the mutex cannot be acquired', async () => {
+    vi.spyOn(Mutex.prototype, 'acquire').mockRejectedValue(
+      new Error('Mutex failed'),
+    );
     // Type assertions: the stubs only implement the methods that are used.
     const blockTracker = {
       getLatestBlock: vi.fn(async () => '0x1'),
