@@ -1,3 +1,4 @@
+import { isStrictHexString } from '@metamask/byte-utils';
 import { InternalProvider } from '@metamask/eth-json-rpc-provider';
 import {
   createAsyncMiddleware,
@@ -180,6 +181,9 @@ export class FakeChain {
    * @param blockRef - A block number as a quantity, `latest`, `pending` or
    * `earliest`.
    * @returns The block number.
+   * @throws If the reference is not a hexadecimal string. A real node rejects
+   * these, and `parseInt` would accept values like `0x2oops`. Leading zeros are
+   * accepted, since the middleware still sends them (see issue #70).
    */
   #resolveBlockNumber(blockRef: string): number {
     if (blockRef === 'earliest') {
@@ -187,6 +191,9 @@ export class FakeChain {
     }
     if (blockRef === 'latest' || blockRef === 'pending') {
       return this.#blocks.length - 1;
+    }
+    if (!isStrictHexString(blockRef)) {
+      throw new Error(`Invalid block number "${blockRef}"`);
     }
     return Number.parseInt(blockRef, 16);
   }
